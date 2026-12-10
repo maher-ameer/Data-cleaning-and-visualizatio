@@ -1,0 +1,7 @@
+action,rows_affected,note
+Remove exact duplicate rows,0,Only exact full-row duplicates removed.
+Convert Price Per Unit to numeric,0,Unparseable values converted to missing.
+Convert Quantity to numeric,0,Unparseable values converted to missing.
+Convert Total Spent to numeric,0,Unparseable values converted to missing.
+Recalculate missing Total Spent,0,Only when price and quantity are present and non-negative.
+Label missing Discount Applied,4199,"Missing categorical values labelled Unknown, not guessed."
