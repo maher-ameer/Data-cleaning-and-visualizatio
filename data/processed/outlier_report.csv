@@ -1,0 +1,4 @@
+column,valid_count,min,Q1,median,Q3,max,lower_bound,upper_bound,potential_outliers,negative_count
+Price Per Unit,11966,5,14,23,33.5,41,-15.25,62.75,0,0
+Quantity,11971,1,3,6,8,10,-4.5,15.5,0,0
+Total Spent,11971,5,51,108.5,192,410,-160.5,403.5,60,0
