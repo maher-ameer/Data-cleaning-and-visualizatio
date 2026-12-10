@@ -19,7 +19,7 @@ A reproducible Python project for cleaning and exploring retail transaction data
 
 ## Dataset
 
-The source dataset is intentionally **not included** in this repository. Add your own `retail_store_sales.csv` to `data/raw/`, or upload a CSV/ZIP when running the notebook in Google Colab.
+The original dirty dataset is included at `data/raw/retail_store_sales.csv`. It is the **Retail Store Sales: Dirty for Data Cleaning** dataset originally published on Kaggle by Ahmed Mohamed.\n\n- Kaggle source: https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning\n- File: `retail_store_sales.csv`\n- Rows: 12,575\n- Columns: 11\n- Attribution/license information: see the Kaggle dataset page (reported as CC BY-SA 4.0 in public dataset references).\n\nYou can also upload another CSV/ZIP when running the notebook in Google Colab.
 
 The project was prepared around these expected fields:
 
@@ -55,4 +55,4 @@ The notebook saves the cleaned dataset, cleaning log, missing-value report, and 
 
 ## Reproducibility note
 
-The raw CSV was not available during repository preparation, so no dataset-specific results are claimed here. Run the notebook against the original data, inspect the reports, and save the executed notebook before submitting the project.
+The notebook is configured to load `data/raw/retail_store_sales.csv` when run locally. The dataset has now been added to the repository. Run all cells, inspect the generated reports, and save the executed notebook before submitting the project.
