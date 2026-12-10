@@ -1,0 +1,47 @@
+name: Execute and validate notebook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "notebooks/**"
+      - "data/raw/**"
+      - "requirements.txt"
+      - ".github/workflows/execute-notebook.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  execute-notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt nbconvert ipykernel
+
+      - name: Execute notebook
+        env:
+          MPLBACKEND: Agg
+        run: |
+          jupyter nbconvert --to notebook --execute notebooks/Retail_Store_Sales_Data_Cleaning_Visualization.ipynb --output Retail_Store_Sales_Data_Cleaning_Visualization.executed.ipynb --output-dir notebooks --ExecutePreprocessor.timeout=600
+
+      - name: Upload executed notebook and generated reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: executed-retail-sales-project
+          path: |
+            notebooks/Retail_Store_Sales_Data_Cleaning_Visualization.executed.ipynb
+            data/processed/
+            reports/figures/
+          if-no-files-found: error
