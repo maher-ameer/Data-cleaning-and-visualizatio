@@ -9,10 +9,10 @@ A reproducible Python project for cleaning and exploring retail transaction data
 ├── notebooks/
 │   └── Retail_Store_Sales_Data_Cleaning_Visualization.ipynb
 ├── data/
-│   ├── raw/          # Place the original CSV here (not committed)
+│   ├── raw/          # Original source CSV
 │   └── processed/    # Cleaned CSV and quality reports (not committed)
 ├── reports/
-│   └── figures/      # Exported charts (not committed)
+│   └── figures/      # Exported charts
 ├── requirements.txt
 └── README.md
 ```
@@ -51,8 +51,19 @@ Open `notebooks/Retail_Store_Sales_Data_Cleaning_Visualization.ipynb` and run al
 
 ## Generated outputs
 
-The notebook saves the cleaned dataset, cleaning log, missing-value report, and outlier report in `data/processed/`.
+The repository currently includes an exported cleaned CSV, cleaning log, missing-value report, outlier report, and a detailed results report. When run in Jupyter/Colab, the notebook also saves four charts in `reports/figures/`.
 
 ## Reproducibility note
 
-The notebook is configured to load `data/raw/retail_store_sales.csv` when run locally. The dataset has now been added to the repository. Run all cells, inspect the generated reports, and save the executed notebook before submitting the project.
+The notebook is configured to load `data/raw/retail_store_sales.csv` when run locally. The dataset has now been added to the repository. The CSV cleaning exports and summary reports were generated from the committed source file using the documented deterministic rules. The notebook source was updated to reproduce the workflow and save charts, but it has not yet been executed inside a Jupyter kernel here. Run all notebook cells in Colab/Jupyter and save the executed notebook before presenting it as fully executed.
+
+
+## Results
+
+- [Cleaning results](reports/cleaning_results.md)
+- [Machine-readable summary](reports/cleaning_summary.json)
+- [Dataset validation report](reports/dataset_validation_report.md)
+- [Cleaned dataset](data/processed/retail_store_sales_cleaned.csv)
+- [Cleaning log](data/processed/data_cleaning_log.csv)
+- [Missing values report](data/processed/missing_values_report.csv)
+- [Outlier report](data/processed/outlier_report.csv)
