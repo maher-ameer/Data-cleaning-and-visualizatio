@@ -1,0 +1,43 @@
+name: Run Task 2 predictive modeling
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "task2_predictive_modeling/**"
+      - ".github/workflows/task2-predictive-modeling.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  train-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: task2_predictive_modeling
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt nbconvert ipykernel
+      - name: Run modeling script
+        run: python src/train_models.py
+      - name: Execute notebook
+        env:
+          MPLBACKEND: Agg
+        run: |
+          jupyter nbconvert --to notebook --execute notebooks/Predictive_Modeling_Machine_Learning.ipynb --output Predictive_Modeling_Machine_Learning.executed.ipynb --output-dir notebooks --ExecutePreprocessor.timeout=600
+      - name: Upload outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: task2-predictive-modeling-results
+          path: |
+            task2_predictive_modeling/outputs/
+            task2_predictive_modeling/notebooks/Predictive_Modeling_Machine_Learning.executed.ipynb
+          if-no-files-found: error
